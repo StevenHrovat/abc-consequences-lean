@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos398.erdos_398.variants.of_abc",
+    "FermatCatalanConjecture.fermat_catalan.variants.of_abc"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

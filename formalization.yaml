@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT, not submitted anywhere. Items marked TODO(Steven) need his confirmation before any submission.
+version: "v0.4"
+
+project:
+  name: "Two consequences of the abc conjecture: Brocard's problem and the Fermat–Catalan conjecture"
+  description: >-
+    Lean 4 / Mathlib proofs of two conditional implications. Each theorem takes the abc conjecture
+    (ABC.AbcConjecture) as an explicit hypothesis; the abc conjecture itself is neither proved nor
+    assumed as an axiom. (1) If abc holds, then n! + 1 = m^2 has only finitely many solutions
+    (Brocard's problem; Overholt 1993). (2) If abc holds, then the Fermat–Catalan conjecture holds,
+    i.e. a^m + b^n = c^k with pairwise coprime a, b, c and 1/m + 1/n + 1/k < 1 has only finitely
+    many solutions (a^m, b^n, c^k) (Waldschmidt 2015). The theorems extract the finiteness
+    statements formalised in the Formal Conjectures repository (google-deepmind/formal-conjectures,
+    Erdos398 and FermatCatalanConjecture) and keep their long proofs outside it.
+  authors:
+    - "Steven Hrovat"   # TODO(Steven): confirm name form and authorship statement
+  responsible_maintainers:
+    - "Steven Hrovat"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Diophantine equation n! + 1 = m^2"
+    authors: ["M. Overholt"]
+    id: "Bull. London Math. Soc. 25 (1993), no. 2, 104"
+    type: "paper"
+    location: "the abc implication for Brocard's problem"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Lecture on the abc conjecture and some of its consequences"
+    authors: ["M. Waldschmidt"]
+    id: "Mathematics in the 21st Century, Springer Proc. Math. Stat. 98 (2015), 211–230"
+    type: "paper"
+    location: "abc implies the Fermat–Catalan conjecture"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "Formal Conjectures (statements of Erdos398 and FermatCatalanConjecture, with the abc statement ABC.abc)"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11D41", "11D85", "11J25"]
+
+status:
+  scope: "Two theorems, each of the form (abc conjecture) -> (finiteness statement)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "Erdos398.erdos_398.variants.of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "FermatCatalanConjecture.fermat_catalan.variants.of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"   # TODO(Steven): confirm; state the models/tools actually used if you want them recorded
+      models: []
+      framework: "AI coding assistant"
+      tool_setup: "The proofs were written with AI assistance and checked by the Lean kernel (lake build, #print axioms)."
+  notes: "No automated proof search beyond Lean/Mathlib tactics is claimed. Exact models were not recorded; this is a TODO(Steven)."
+
+fidelity:
+  divergences: >-
+    The abc hypothesis is stated as a def (ABC.AbcConjecture) with the same body as the type of
+    ABC.abc in Formal Conjectures, and ABC.radical has the same body there. The Fermat–Catalan
+    definitions are copies of those in Formal Conjectures. No hypothesis is weakened or hidden.
+
+review:
+  status: "unchecked"   # TODO(Steven): no human mathematical review has happened; only the Lean kernel check
+  notes: "Lean kernel check only; no independent human referee."
+
+alignment:
+  namespace: "Erdos398, FermatCatalanConjecture, ABC"
+  statements:
+    - source: "Overholt 1993: abc implies Brocard's problem has finitely many solutions"
+      lean: "Erdos398.erdos_398.variants.of_abc"
+      module: "Challenge / Solution"
+      status: "proved"
+    - source: "Waldschmidt 2015: abc implies Fermat–Catalan"
+      lean: "FermatCatalanConjecture.fermat_catalan.variants.of_abc"
+      module: "Challenge / Solution"
+      status: "proved"
