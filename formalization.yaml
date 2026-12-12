@@ -37,6 +37,8 @@ sources:
 related_formalizations:
   - title: "Formal Conjectures (statements of Erdos398 and FermatCatalanConjecture, with the abc statement ABC.abc)"
     id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "other"
+    note: "Source of the two finiteness statements and the abc statement ABC.abc; the proofs in this repository were moved out of that repository (PR 9921) on review."
 
 classification:
   arxiv: [math.NT]
