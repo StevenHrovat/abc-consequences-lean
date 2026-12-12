@@ -1,4 +1,4 @@
-# abc-consequences-lean (DRAFT, not published)
+# abc-consequences-lean 
 
 Lean 4 / Mathlib proofs of two conditional implications, each with the abc conjecture as an explicit hypothesis:
 

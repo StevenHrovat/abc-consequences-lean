@@ -1,5 +1,4 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT, not submitted anywhere. Items marked TODO(Steven) need his confirmation before any submission.
 version: "v0.4"
 
 project:
@@ -14,7 +13,7 @@ project:
     statements formalised in the Formal Conjectures repository (google-deepmind/formal-conjectures,
     Erdos398 and FermatCatalanConjecture) and keep their long proofs outside it.
   authors:
-    - "Steven Hrovat"   # TODO(Steven): confirm name form and authorship statement
+    - "Steven Hrovat"
   responsible_maintainers:
     - "Steven Hrovat"
   license: "Apache-2.0"
@@ -64,11 +63,11 @@ status:
 
 automation:
   methods:
-    - method: "agent"   # TODO(Steven): confirm; state the models/tools actually used if you want them recorded
+    - method: "agent"
       models: []
       framework: "AI coding assistant"
       tool_setup: "The proofs were written with AI assistance and checked by the Lean kernel (lake build, #print axioms)."
-  notes: "No automated proof search beyond Lean/Mathlib tactics is claimed. Exact models were not recorded; this is a TODO(Steven)."
+  notes: "No automated proof search beyond Lean/Mathlib tactics is claimed. Exact models were not recorded."
 
 fidelity:
   divergences: >-
@@ -77,7 +76,7 @@ fidelity:
     definitions are copies of those in Formal Conjectures. No hypothesis is weakened or hidden.
 
 review:
-  status: "unchecked"   # TODO(Steven): no human mathematical review has happened; only the Lean kernel check
+  status: "unchecked"
   notes: "Lean kernel check only; no independent human referee."
 
 alignment:
